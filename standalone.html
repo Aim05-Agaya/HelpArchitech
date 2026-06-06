@@ -1,0 +1,2909 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contractor Measurement & Billing ERP</title>
+    <style>:root {
+  --ink: #1f2933;
+  --muted: #617084;
+  --line: #d9e1ea;
+  --soft-line: #edf1f5;
+  --strong-line: #2f353c;
+  --paper: #ffffff;
+  --page: #f5f7fa;
+  --surface: #ffffff;
+  --surface-soft: #f7faff;
+  --surface-muted: #f3f5f7;
+  --input-bg: #ffffff;
+  --entry-head: #eef3f8;
+  --entry-material: #eaf2ff;
+  --entry-subtotal: #e8f3ed;
+  --summary-title-bg: #e8eef6;
+  --blue-50: #eaf2ff;
+  --blue-100: #d7e6fa;
+  --blue-600: #235ea8;
+  --peach: #f5c7a8;
+  --peach-2: #f8d8bf;
+  --gray-head: #d8d8d8;
+  --danger: #b42318;
+  --success: #126b45;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-size: 15px;
+}
+
+body[data-theme="dark"] {
+  --ink: #e8edf5;
+  --muted: #9aa9bb;
+  --line: #314052;
+  --soft-line: #273547;
+  --strong-line: #d8e2ef;
+  --paper: #111827;
+  --page: #0f1720;
+  --surface: #17212d;
+  --surface-soft: #142033;
+  --surface-muted: #1f2a37;
+  --input-bg: #111b28;
+  --entry-head: #1f2d3d;
+  --entry-material: #172a45;
+  --entry-subtotal: #123629;
+  --summary-title-bg: #1d3048;
+  --blue-50: #17345f;
+  --blue-100: #1e477c;
+  --blue-600: #6aa2ec;
+  --gray-head: #cfd6df;
+  --success: #5dd39e;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: center;
+  padding: 22px 28px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar h1,
+.panel h2 {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+.topbar h1 {
+  font-size: 25px;
+}
+
+.eyebrow {
+  margin: 0 0 5px;
+  color: var(--blue-600);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.topbar-actions,
+.system-toolbar,
+.panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.system-toolbar {
+  align-items: center;
+}
+
+.tool-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--input-bg);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.tool-btn:hover,
+.tool-btn:focus-visible {
+  border-color: var(--blue-600);
+  color: var(--blue-600);
+  outline: 0;
+}
+
+.tool-btn.primary {
+  background: var(--blue-600);
+  border-color: var(--blue-600);
+  color: #fff;
+}
+
+.print-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.btn {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 9px 14px;
+  font-weight: 800;
+  min-height: 38px;
+}
+
+.btn.primary {
+  background: var(--blue-600);
+  color: #fff;
+}
+
+.btn.secondary {
+  background: var(--input-bg);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.project-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 12px 28px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.project-tab {
+  display: grid;
+  gap: 2px;
+  min-width: 150px;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  background: var(--input-bg);
+  border-radius: 6px;
+  color: var(--ink);
+  text-align: left;
+}
+
+.project-tab span {
+  font-weight: 900;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.project-tab small {
+  color: var(--muted);
+}
+
+.project-tab.active {
+  background: var(--blue-50);
+  border-color: var(--blue-600);
+}
+
+.project-tab.add {
+  place-items: center;
+  color: var(--blue-600);
+  font-weight: 900;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 184px minmax(0, 1fr);
+  gap: 18px;
+  padding: 18px 28px 36px;
+}
+
+.sidebar {
+  position: sticky;
+  top: 14px;
+  align-self: start;
+  display: grid;
+  gap: 8px;
+}
+
+.side-tab {
+  border: 1px solid var(--line);
+  background: var(--input-bg);
+  border-radius: 6px;
+  padding: 13px 14px;
+  color: var(--ink);
+  text-align: left;
+  font-weight: 900;
+}
+
+.side-tab.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.content {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.panel,
+.sheet-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.panel {
+  padding: 18px;
+}
+
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 18px;
+  margin-bottom: 16px;
+}
+
+.panel h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.meta-grid label,
+.wide-field {
+  display: grid;
+  gap: 5px;
+}
+
+.meta-grid span,
+.wide-field span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.wide-field {
+  margin-top: 12px;
+}
+
+.field {
+  width: 100%;
+  min-height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  background: var(--input-bg);
+  color: var(--ink);
+}
+
+.sheet-card {
+  overflow: hidden;
+}
+
+.sheet-scroll {
+  overflow: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.entry-sheet,
+.summary-sheet,
+.bill-sheet {
+  min-width: 920px;
+  table-layout: fixed;
+}
+
+.bill-sheet {
+  min-width: 560px;
+}
+
+.entry-sheet th,
+.entry-sheet td,
+.summary-sheet th,
+.summary-sheet td,
+.bill-sheet th,
+.bill-sheet td,
+.rate-master-table th,
+.rate-master-table td {
+  border: 0;
+  border-bottom: 1px solid var(--soft-line);
+  border-right: 1px solid var(--soft-line);
+  height: 36px;
+  padding: 0;
+  vertical-align: middle;
+}
+
+.entry-sheet th {
+  background: var(--entry-head);
+  color: var(--ink);
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.entry-sheet td {
+  background: var(--surface-soft);
+}
+
+.entry-sheet .blank-row td {
+  background: var(--input-bg);
+  height: 20px;
+}
+
+.entry-sheet .material-row td {
+  background: var(--entry-material);
+  font-weight: 900;
+}
+
+.entry-sheet .subtotal-row td,
+.print-measurement-table .subtotal-row td {
+  background: var(--entry-subtotal);
+  color: var(--success);
+  font-weight: 900;
+}
+
+.summary-sheet th,
+.summary-sheet td,
+.bill-sheet th,
+.bill-sheet td,
+.rate-master-table th,
+.rate-master-table td {
+  background: var(--surface);
+  padding: 5px 7px;
+}
+
+.summary-sheet thead th,
+.bill-sheet thead th,
+.rate-master-table thead th {
+  background: var(--surface-muted);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.summary-title {
+  text-align: center;
+  font-size: 18px;
+  background: var(--summary-title-bg) !important;
+}
+
+.summary-sheet tfoot td,
+.bill-sheet tfoot td {
+  font-weight: 900;
+  background: var(--surface-muted);
+}
+
+.grand-row td {
+  background: var(--summary-title-bg) !important;
+  font-weight: 900;
+}
+
+.bill-sheet th:nth-child(1),
+.bill-sheet td:nth-child(1) {
+  width: 56px;
+}
+
+.bill-sheet th:nth-child(2),
+.bill-sheet td:nth-child(2) {
+  width: 190px;
+}
+
+.bill-sheet th:nth-child(3),
+.bill-sheet td:nth-child(3) {
+  width: 92px;
+}
+
+.bill-sheet th:nth-child(4),
+.bill-sheet td:nth-child(4) {
+  width: 86px;
+}
+
+.bill-sheet th:nth-child(5),
+.bill-sheet td:nth-child(5) {
+  width: 112px;
+}
+
+.bill-sheet th:nth-child(6),
+.bill-sheet td:nth-child(6) {
+  width: 32px;
+}
+
+.cell-input,
+.cell-select {
+  width: 100%;
+  height: 100%;
+  min-height: 31px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 4px 6px;
+  outline: 2px solid transparent;
+}
+
+.cell-input:focus,
+.cell-select:focus {
+  background: var(--input-bg);
+  outline-color: var(--blue-600);
+}
+
+.cell-input.number,
+.number {
+  text-align: right;
+}
+
+.rate-source {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.1;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.editable-summary td {
+  position: relative;
+  height: 46px;
+  vertical-align: middle;
+  overflow: hidden;
+}
+
+.editable-summary .cell-input {
+  min-height: 26px;
+  height: 26px;
+  padding-right: 30px;
+}
+
+.formula-badge {
+  position: absolute;
+  right: 6px;
+  bottom: 5px;
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-muted);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.missing-rate {
+  color: var(--danger);
+}
+
+.readonly {
+  padding-right: 8px !important;
+  font-weight: 800;
+}
+
+.strong-cell {
+  font-weight: 850;
+}
+
+.row-actions {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.icon-btn {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--input-bg);
+  color: var(--ink);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.icon-btn.danger {
+  color: var(--danger);
+}
+
+.hint-row {
+  padding: 10px 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.col-room { width: 150px; }
+.col-location { width: 300px; }
+.col-dimension { width: 220px; }
+.col-repeat { width: 80px; }
+.col-area { width: 110px; }
+.col-actions { width: 72px; }
+
+.bill-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 430px;
+  gap: 18px;
+  align-items: start;
+}
+
+.bill-stack {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.rate-master-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.compact-heading {
+  margin-bottom: 10px;
+}
+
+.rate-master-card h3 {
+  margin: 0;
+}
+
+.rate-master-table {
+  min-width: 560px;
+  table-layout: fixed;
+}
+
+.hidden-file {
+  display: none;
+}
+
+.muted-row td {
+  color: var(--muted);
+  background: var(--surface-muted) !important;
+}
+
+.preview-wrap {
+  overflow: hidden;
+  background: var(--surface-muted);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+}
+
+.line-list {
+  display: grid;
+  gap: 7px;
+}
+
+.line-list div {
+  display: grid;
+  grid-template-columns: 120px 140px minmax(180px, 1fr) 80px;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 7px;
+  font-size: 13px;
+}
+
+.schema-block {
+  overflow: auto;
+  margin: 0;
+  padding: 16px;
+  background: #101820;
+  color: #ecf4ff;
+  border-radius: 8px;
+  line-height: 1.55;
+}
+
+.schema-copy {
+  margin: 14px 0 0;
+  color: var(--muted);
+}
+
+.a4-page {
+  width: 190mm;
+  min-height: 277mm;
+  background: #fff;
+  color: #30343a;
+  border: 0;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.22);
+  margin: 0 auto;
+  padding: 8mm;
+  font-family: Arial, Helvetica, sans-serif;
+  page-break-after: always;
+  break-after: page;
+  overflow: visible;
+}
+
+.preview-wrap .a4-page {
+  width: 380px;
+  min-height: 554px;
+  padding: 16px;
+  border: 0;
+  box-shadow: none;
+  transform-origin: top center;
+  font-size: 7px;
+}
+
+.preview-wrap .print-header h1 {
+  font-size: 18px;
+}
+
+.preview-wrap .print-table th {
+  font-size: 9px;
+}
+
+.print-header {
+  text-align: center;
+  margin-bottom: 12mm;
+}
+
+.print-header .mobile {
+  text-align: right;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.print-header h1 {
+  margin: 5mm 0 2mm;
+  color: #b33332;
+  font-size: 29px;
+  letter-spacing: 0;
+}
+
+.print-header .specialist {
+  margin: 0;
+  color: #5e6379;
+  font-weight: 800;
+  font-size: 11px;
+}
+
+.print-header .subtitle {
+  margin: 2mm 0 1mm;
+  color: #63708d;
+  font-weight: 800;
+  font-size: 10px;
+}
+
+.print-header .address {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.print-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  min-height: 32mm;
+  font-size: 14px;
+}
+
+.print-meta div {
+  display: grid;
+  gap: 2px;
+}
+
+.subject {
+  margin: 0 0 7mm;
+  text-align: center;
+  text-decoration: underline;
+  font-size: 14px;
+}
+
+.print-table {
+  width: 100%;
+  table-layout: fixed;
+  font-size: 11.5px;
+}
+
+.print-table th,
+.print-table td {
+  border: 1px solid #d8d8d8;
+  padding: 5px 6px;
+  min-height: 8mm;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.print-table th {
+  background: var(--gray-head);
+  color: #111;
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.print-col-sr {
+  width: 12%;
+}
+
+.print-col-particular {
+  width: 40%;
+}
+
+.print-col-qty {
+  width: 17%;
+}
+
+.print-col-rate {
+  width: 13%;
+}
+
+.print-col-amount {
+  width: 18%;
+}
+
+.print-table td:first-child,
+.print-table th:first-child {
+  text-align: center;
+  font-weight: 900;
+}
+
+.print-table td:nth-child(2),
+.print-table th:nth-child(2) {
+  font-weight: 900;
+}
+
+.print-table .total-row td {
+  background: #d0d0d0;
+  font-weight: 900;
+}
+
+.print-footer {
+  margin-top: 14mm;
+  font-size: 13px;
+}
+
+.print-footer .signature {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  margin-left: auto;
+  margin-top: 6mm;
+  width: 52mm;
+  font-size: 10px;
+}
+
+.print-footer .signature b {
+  margin-top: 16mm;
+}
+
+.measurement-print {
+  overflow: visible;
+}
+
+.print-page-title {
+  margin: 0 0 8mm;
+  text-align: center;
+  font-size: 20px;
+}
+
+.print-measurement-table,
+.print-summary-table {
+  width: 100%;
+  table-layout: fixed;
+  font-size: 10.5px;
+}
+
+.print-measurement-table th,
+.print-measurement-table td,
+.print-summary-table th,
+.print-summary-table td {
+  border: 1px solid #dedede;
+  padding: 3px 5px;
+  font-weight: 700;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.print-measurement-table th,
+.print-summary-table th {
+  background: #e5e7eb;
+  height: 8mm;
+}
+
+.print-measurement-table td {
+  height: 7.5mm;
+}
+
+.print-measurement-table .material-row td {
+  height: 9mm;
+  background: #f7f7f7;
+}
+
+.material-print-group,
+.print-summary-table tr,
+.print-table tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.measurement-meta-group td {
+  background: #f7f7f7;
+}
+
+.print-only {
+  display: none;
+}
+
+.print-hidden {
+  display: initial;
+}
+
+@media (max-width: 980px) {
+  .workspace {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+
+  .sidebar {
+    position: static;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .topbar,
+  .panel-heading,
+  .bill-layout {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+  }
+
+  .meta-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bill-layout {
+    display: block;
+  }
+
+  .preview-wrap {
+    margin-top: 16px;
+  }
+}
+
+@media (max-width: 620px) {
+  .topbar {
+    padding: 16px;
+  }
+
+  .topbar-actions,
+  .system-toolbar,
+  .panel-actions {
+    width: 100%;
+  }
+
+  .btn {
+    flex: 1 1 130px;
+  }
+
+  .project-tabs {
+    padding: 10px 14px;
+  }
+
+  .meta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .no-print,
+  .preview-wrap,
+  .print-hidden {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  body[data-print="bill"] [data-print-section="measurement"],
+  body[data-print="bill"] [data-print-section="summary"] {
+    display: none !important;
+  }
+
+  body[data-print="summary"] [data-print-section="bill"],
+  body[data-print="summary"] [data-print-section="measurement"] {
+    display: none !important;
+  }
+
+  body[data-print="measurement"] [data-print-section="bill"],
+  body[data-print="measurement"] [data-print-section="summary"] {
+    display: none !important;
+  }
+
+  body[data-print="full"] [data-print-section] {
+    display: block !important;
+  }
+
+  body[data-print="full"][data-include-measurement="false"] [data-print-section="measurement"] {
+    display: none !important;
+  }
+
+  .a4-page {
+    width: 190mm;
+    min-height: 277mm;
+    margin: 0;
+    border: 0;
+    box-shadow: none;
+    page-break-after: always;
+    break-after: page;
+    overflow: visible;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tfoot {
+    display: table-footer-group;
+  }
+
+  tr,
+  tbody.material-print-group {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+</style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script>
+const FOOT_INCH_PATTERN = /^\s*(-?\d+(?:\.\d+)?)\s*(?:'|ft)?\s*(?:(\d+(?:\.\d+)?)\s*(?:"|in)?)?\s*$/i;
+
+function uid(prefix = "id") {
+  return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+}
+
+function round2(value) {
+  if (!Number.isFinite(value)) return 0;
+  return Math.round((value + Number.EPSILON) * 100) / 100;
+}
+
+function parseNumber(value, fallback = 0) {
+  if (value === "" || value === null || value === undefined) return fallback;
+  const parsed = Number(String(value).replace(/,/g, "").trim());
+  return Number.isFinite(parsed) ? parsed : fallback;
+}
+
+function parseFeetToken(token) {
+  const text = String(token || "").trim().replace(/[’]/g, "'").replace(/[”]/g, '"');
+  if (!text) return 0;
+
+  const match = text.match(FOOT_INCH_PATTERN);
+  if (match) {
+    const feet = parseFloat(match[1] || "0");
+    const inches = parseFloat(match[2] || "0");
+    const sign = feet < 0 ? -1 : 1;
+    return feet + sign * (inches / 12);
+  }
+
+  const numeric = parseFloat(text.replace(/[^0-9.-]/g, ""));
+  return Number.isFinite(numeric) ? numeric : 0;
+}
+
+function parseLinearExpression(expression) {
+  const text = String(expression || "").trim();
+  if (!text) return 0;
+
+  return text
+    .split("+")
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .reduce((sum, part) => sum + parseFeetToken(part), 0);
+}
+
+function parseDimension(rawDimension) {
+  const original = String(rawDimension || "").trim();
+  if (!original) {
+    return { kind: "blank", width: 0, height: 0, baseArea: 0, display: "" };
+  }
+
+  const normalized = original
+    .replace(/[×*]/g, "x")
+    .replace(/\s+by\s+/gi, "x")
+    .replace(/[“”]/g, '"')
+    .replace(/[‘’]/g, "'");
+
+  const parts = normalized.split(/\s*x\s*/i).map((part) => part.trim());
+
+  if (parts.length >= 2) {
+    const width = parseLinearExpression(parts[0]);
+    const height = parseLinearExpression(parts.slice(1).join("x"));
+    const baseArea = width === 0 || height === 0 ? width || height : width * height;
+
+    return {
+      kind: width === 0 || height === 0 ? "linear-from-zero-side" : "area",
+      width,
+      height,
+      baseArea: round2(baseArea),
+      display: original,
+    };
+  }
+
+  const baseArea = parseLinearExpression(normalized);
+  return {
+    kind: normalized.includes("+") ? "linear-sum" : "linear",
+    width: baseArea,
+    height: 0,
+    baseArea: round2(baseArea),
+    display: original,
+  };
+}
+
+function calculateArea(dimension, repeat = 1) {
+  const parsed = parseDimension(dimension);
+  const multiplier = parseNumber(repeat, 1);
+  return round2(parsed.baseArea * multiplier);
+}
+
+function isBlankMeasurementRow(row) {
+  return !String(row.room || "").trim()
+    && !String(row.materialLocation || "").trim()
+    && !String(row.dimension || "").trim()
+    && !String(row.repeat || "").trim();
+}
+
+function normalizeMaterialName(value) {
+  const text = String(value || "").trim();
+  if (!text) return "";
+
+  const lower = text.toLowerCase();
+  const aliases = [
+    ["gypsum", "Gypsum Ceiling"],
+    ["ceiling", "Ceiling"],
+    ["groove", "Groove"],
+    ["tancha", "Tancha"],
+    ["floor", "Flooring"],
+    ["pvc", "PVC Ceiling"],
+    ["truck", "Truck light"],
+    ["shifting", "Material Shifting Charge"],
+    ["pop", "POP"],
+    ["p.o.p", "POP"],
+    ["plaster", "POP"],
+  ];
+
+  const found = aliases.find(([needle]) => lower.includes(needle));
+  if (found) return found[1];
+
+  return text
+    .split(/\s+/)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+    .join(" ");
+}
+
+function inferMaterialFromText(text, fallback = "") {
+  const material = normalizeMaterialName(text);
+  if (!material) return fallback;
+
+  const known = ["POP", "Gypsum Ceiling", "Ceiling", "Groove", "Tancha", "Flooring", "PVC Ceiling"];
+  if (known.includes(material)) return material;
+
+  return fallback;
+}
+
+function looksLikeMaterialHeader(row, previousWasBlank, currentMaterial) {
+  const label = String(row.materialLocation || "").trim();
+  const hasDimension = String(row.dimension || "").trim();
+  const hasRepeat = String(row.repeat || "").trim();
+  if (!label || hasDimension || hasRepeat) return false;
+
+  const normalized = normalizeMaterialName(label);
+  const exactMaterials = new Set([
+    "POP",
+    "Groove",
+    "Ceiling",
+    "Gypsum Ceiling",
+    "Tancha",
+    "Flooring",
+    "PVC Ceiling",
+    "Truck light",
+    "Material Shifting Charge",
+  ]);
+
+  return previousWasBlank || !currentMaterial || exactMaterials.has(normalized);
+}
+
+
+function overrideKey(roomName, materialName) {
+  return `${roomName}|||${materialName}`;
+}
+
+function hasOverride(value) {
+  return value !== undefined && value !== null && String(value).trim() !== "";
+}
+
+function roundMoney(value) {
+  if (!Number.isFinite(value)) return 0;
+  return Math.round(value);
+}
+
+function enrichRows(rows) {
+  let currentRoom = "";
+  let currentMaterial = "POP";
+  let previousWasBlank = true;
+  let materialGroupIndex = 0;
+
+  return rows.map((row, index) => {
+    const isBlank = isBlankMeasurementRow(row);
+    const rowRoom = String(row.room || "").trim();
+
+    if (rowRoom) {
+      currentRoom = rowRoom;
+      currentMaterial = row.materialHint ? normalizeMaterialName(row.materialHint) : currentMaterial || "POP";
+      previousWasBlank = false;
+    }
+
+    const isMaterialHeader = looksLikeMaterialHeader(row, previousWasBlank, currentMaterial);
+    if (isMaterialHeader) {
+      currentMaterial = normalizeMaterialName(row.materialLocation);
+      materialGroupIndex += 1;
+    }
+
+    const inferred = row.materialHint
+      ? normalizeMaterialName(row.materialHint)
+      : inferMaterialFromText(row.materialLocation, currentMaterial || "POP");
+
+    const material = isMaterialHeader ? currentMaterial : inferred || currentMaterial || "POP";
+    const area = isBlank || isMaterialHeader ? 0 : calculateArea(row.dimension, row.repeat);
+    const parsedDimension = parseDimension(row.dimension);
+
+    const enriched = {
+      ...row,
+      index,
+      roomName: currentRoom || "Unassigned Room",
+      materialName: material,
+      isBlank,
+      isMaterialHeader,
+      groupIndex: materialGroupIndex,
+      parsedDimension,
+      area,
+    };
+
+    previousWasBlank = isBlank;
+    return enriched;
+  });
+}
+
+function getMeasurementLines(rows) {
+  return enrichRows(rows).filter((row) => !row.isBlank && !row.isMaterialHeader && String(row.dimension || "").trim());
+}
+
+function buildMeasurementDisplayRows(rows) {
+  const enriched = enrichRows(rows);
+  const displayRows = [];
+  let block = null;
+
+  const flushBlock = () => {
+    if (!block || block.lineCount === 0) {
+      block = null;
+      return;
+    }
+
+    displayRows.push({
+      type: "subtotal",
+      id: `subtotal_${block.roomName}_${block.materialName}_${block.groupIndex}_${displayRows.length}`,
+      roomName: block.roomName,
+      materialName: block.materialName,
+      groupIndex: block.groupIndex,
+      total: round2(block.total),
+      lineCount: block.lineCount,
+    });
+    block = null;
+  };
+
+  enriched.forEach((row) => {
+    if (row.isBlank) {
+      if (row.blockEnd) flushBlock();
+      displayRows.push({ type: "blank", row });
+      return;
+    }
+
+    if (row.isMaterialHeader) {
+      displayRows.push({ type: "row", row });
+      return;
+    }
+
+    const blockChanged = !block
+      || block.roomName !== row.roomName
+      || block.materialName !== row.materialName
+      || block.groupIndex !== row.groupIndex;
+
+    if (blockChanged) {
+      block = {
+        roomName: row.roomName,
+        materialName: row.materialName,
+        groupIndex: row.groupIndex,
+        total: 0,
+        lineCount: 0,
+      };
+    }
+
+    block.total += row.area;
+    block.lineCount += 1;
+    displayRows.push({ type: "row", row });
+  });
+
+  return displayRows;
+}
+
+function buildSummary(rows, overrides = {}) {
+  const lines = getMeasurementLines(rows);
+  const roomOrder = [];
+  const materialOrder = [];
+  const roomMaterialTotals = new Map();
+  const traces = {};
+
+  lines.forEach((line) => {
+    if (!roomOrder.includes(line.roomName)) roomOrder.push(line.roomName);
+    if (!materialOrder.includes(line.materialName)) materialOrder.push(line.materialName);
+
+    const key = `${line.roomName}|||${line.materialName}`;
+    roomMaterialTotals.set(key, round2((roomMaterialTotals.get(key) || 0) + line.area));
+    if (!traces[key]) traces[key] = [];
+    traces[key].push(line.area);
+  });
+
+  const rowsByRoom = roomOrder.map((roomName, roomIndex) => {
+    const materials = {};
+    const rawMaterials = {};
+    materialOrder.forEach((material) => {
+      const key = overrideKey(roomName, material);
+      const rawValue = round2(roomMaterialTotals.get(key) || 0);
+      rawMaterials[material] = rawValue;
+      materials[material] = hasOverride(overrides.cells?.[key])
+        ? round2(parseNumber(overrides.cells[key], rawValue))
+        : rawValue;
+    });
+
+    const rawRoomTotal = round2(materialOrder.reduce((sum, material) => sum + (materials[material] || 0), 0));
+    const roomTotal = hasOverride(overrides.roomTotals?.[roomName])
+      ? round2(parseNumber(overrides.roomTotals[roomName], rawRoomTotal))
+      : rawRoomTotal;
+
+    return {
+      srNo: roomIndex + 1,
+      roomName,
+      materials,
+      rawMaterials,
+      roomTotal,
+      rawRoomTotal,
+    };
+  });
+
+  const totals = {};
+  const rawTotals = {};
+  materialOrder.forEach((material) => {
+    const rawTotal = round2(rowsByRoom.reduce((sum, room) => sum + (room.materials[material] || 0), 0));
+    rawTotals[material] = rawTotal;
+    totals[material] = hasOverride(overrides.totals?.[material])
+      ? round2(parseNumber(overrides.totals[material], rawTotal))
+      : rawTotal;
+  });
+
+  return {
+    materials: materialOrder,
+    rows: rowsByRoom,
+    totals,
+    rawTotals,
+    traces,
+    lines,
+  };
+}
+
+function getRateForMaterial(materialName, rateMaster = [], rateOverrides = {}) {
+  if (hasOverride(rateOverrides?.[materialName])) {
+    return {
+      rate: parseNumber(rateOverrides[materialName], 0),
+      unit: "",
+      source: "override",
+    };
+  }
+
+  const normalized = normalizeMaterialName(materialName);
+  const match = rateMaster.find((item) => normalizeMaterialName(item.particular) === normalized);
+
+  return {
+    rate: parseNumber(match?.rate, 0),
+    unit: match?.unit || "",
+    source: match ? "rate-master" : "missing",
+  };
+}
+
+function buildBill(project, rateMaster = []) {
+  const summary = buildSummary(project.measurements, project.summaryOverrides || {});
+  const rateOverrides = project.rateOverrides || project.rates || {};
+  const particularOverrides = project.billParticularOverrides || {};
+  const billExtras = project.billExtras || project.additionalRows || [];
+  const adjustments = project.adjustments || [];
+
+  const items = summary.materials
+    .filter((material) => (summary.totals[material] || 0) !== 0)
+    .map((material, index) => {
+      const particular = particularOverrides[material] || material;
+      const qty = round2(summary.totals[material] || 0);
+      const materialRateOverride = hasOverride(rateOverrides[material]) ? { [particular]: rateOverrides[material] } : rateOverrides;
+      const rateInfo = getRateForMaterial(particular, rateMaster, materialRateOverride);
+      return {
+        id: material,
+        materialName: material,
+        srNo: index + 1,
+        particular,
+        qty,
+        rate: rateInfo.rate,
+        unit: rateInfo.unit,
+        rateSource: rateInfo.source,
+        amount: roundMoney(qty * rateInfo.rate),
+        source: "summary",
+      };
+    });
+
+  const autoTotal = roundMoney(items.reduce((sum, item) => sum + item.amount, 0));
+  const manualItems = billExtras
+    .filter((row) => String(row.label || "").trim() || parseNumber(row.amount, 0) !== 0)
+    .map((row, index) => {
+      const qty = parseNumber(row.qty, 0);
+      const rate = parseNumber(row.rate, 0);
+      const amount = String(row.amount || "").trim()
+        ? parseNumber(row.amount, 0)
+        : roundMoney(qty * rate);
+
+      return {
+        id: row.id,
+        srNo: items.length + index + 1,
+        particular: row.label || "Manual Adjustment",
+        qty: row.qty,
+        rate: row.rate,
+        unit: row.unit || "",
+        amount: roundMoney(amount),
+        source: "manual",
+      };
+    });
+
+  const manualTotal = roundMoney(manualItems.reduce((sum, item) => sum + item.amount, 0));
+  const subTotal = roundMoney(autoTotal + manualTotal);
+  const activeAdjustments = adjustments
+    .filter((row) => row.type && row.type !== "none")
+    .filter((row) => String(row.label || "").trim() || parseNumber(row.value, 0) !== 0)
+    .map((row) => {
+      const value = parseNumber(row.value, 0);
+      const isPercent = row.type === "discount";
+      const amount = isPercent ? roundMoney((subTotal * value) / 100) : roundMoney(value);
+      const sign = ["discount", "amountLess", "paid"].includes(row.type) ? -1 : 1;
+      return {
+        ...row,
+        label: row.label || adjustmentLabel(row.type),
+        value,
+        isPercent,
+        amount,
+        signedAmount: sign * amount,
+      };
+    });
+  const adjustmentTotal = roundMoney(activeAdjustments.reduce((sum, row) => sum + row.signedAmount, 0));
+  const grandTotal = roundMoney(subTotal + adjustmentTotal);
+
+  return {
+    summary,
+    items,
+    manualItems,
+    allRows: [...items, ...manualItems],
+    autoTotal,
+    manualTotal,
+    subTotal,
+    adjustments: activeAdjustments,
+    adjustmentTotal,
+    grandTotal,
+  };
+}
+
+function adjustmentLabel(type) {
+  const labels = {
+    discount: "Discount",
+    amountLess: "Amount Less",
+    paid: "Paid",
+    none: "None",
+  };
+  return labels[type] || "Adjustment";
+}
+
+
+const STORAGE_KEY = "contractor_measurement_billing_erp_v3";
+
+function loadState(fallback) {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (!stored) return fallback;
+    return JSON.parse(stored);
+  } catch {
+    return fallback;
+  }
+}
+
+function saveState(state) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function downloadJson(data, filename) {
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+
+function row(room, materialLocation, dimension, repeat = "", materialHint = "") {
+  return {
+    id: uid("m"),
+    room,
+    materialLocation,
+    dimension,
+    repeat,
+    materialHint,
+  };
+}
+
+function blank(blockEnd = false) {
+  return {
+    ...row("", "", "", "", ""),
+    blockEnd,
+  };
+}
+
+function createBlankProject(index = 1, options = {}) {
+  const { demo = false } = options;
+  const projectId = uid("project");
+  const project = {
+    id: projectId,
+    code: `P${index}`,
+    activeTab: "measurement",
+    meta: {
+      projectName: index === 1 ? "New Project" : `New Project ${index}`,
+      clientName: "",
+      siteAddress: "",
+      flatNumber: "",
+      date: new Date().toISOString().slice(0, 10),
+      contractorName: "JAGDISH PRASAD GUPTA",
+      contractorMobile: "9821227208",
+      contractorSubtitle: "DECORATORS & CONTRACTORS OF PLASTER OF PARIS & GYPSUM FALSE CEILING WORKS",
+      contractorAddress: "Barkat Ali Dargah Rd, Opp. Sagar Hotel, Anand Wadi, Grd Flr., 13-2-2, Gali No.1, Wadala (E), Mumbai-400 037.",
+      subject: "Estimate for P.O.P. Work with Materials and Labour",
+      notes: "Extra charge will be charged to shift materials from Ground Floor to any other floors",
+    },
+    rateOverrides: {
+      POP: "",
+      Ceiling: "",
+      Groove: "",
+      Tancha: "",
+      Flooring: "",
+    },
+    summaryOverrides: {
+      cells: {},
+      totals: {},
+      roomTotals: {},
+    },
+    billParticularOverrides: {},
+    printSettings: {
+      includeMeasurementInFull: false,
+    },
+    rates: {
+      POP: 55,
+      Ceiling: 125,
+      Groove: 35,
+      Tancha: 15,
+      Flooring: 26,
+    },
+    billExtras: [],
+    adjustments: [
+      { id: uid("adj"), type: "none", label: "", value: "" },
+    ],
+    measurements: [],
+  };
+
+  if (!demo) {
+    project.meta = {
+      ...project.meta,
+      clientName: "",
+      siteAddress: "",
+      flatNumber: "",
+      subject: "Estimate for P.O.P. Work with Materials and Labour",
+    };
+    project.billExtras = [];
+    project.adjustments = [{ id: uid("adj"), type: "none", label: "", value: "" }];
+    project.measurements = Array.from({ length: 12 }, () => row("", "", "", "", ""));
+    return project;
+  }
+
+  project.measurements = [
+      row("Hall", "POP", "", "", "POP"),
+      row("", "left right wall", `27'4" x 9'0"`, 2),
+      row("", "door less", `3'0" x 7'0"`, -1),
+      row("", "door less", `5'3" x 7'0"`, -1),
+      row("", "less", `3'2" x 7'0"`, -1),
+      row("", "khacha wall", `6'11" x 9'0"`, ""),
+      row("", "khacha patta", `1'5" x 7'0"`, 2),
+      row("", "window beam patta", `2'0" x 11'0"`, ""),
+      row("", "taliya", `11'0" x 0'0"`, ""),
+      row("", "passage beam patta", `2'0" x 4'0"`, 3),
+      row("", "dhar patta", `7'0" x 0'0"`, 7),
+      row("", "beam taliya", `4'0" x 1'0"`, ""),
+      row("", "beam taliya", `3'5" x 0'0"`, 2),
+      row("", "jhari board repairing", "50'", ""),
+      blank(true),
+      row("", "Groove", "", "", "Groove"),
+      row("", "Groove line", "24+20+10+7+7", ""),
+      blank(true),
+      row("", "Ceiling", "", "", "Ceiling"),
+      row("", "plane ceiling", `21'1" x 11'0"`, ""),
+      row("", "cove light vertical patta", `11'1" x 0'0"`, 3),
+      row("", "main door front ceiling", `6'2" x 4'1"`, ""),
+      row("", "cove light vertical patta", `5'0" x 0'0"`, 3),
+      blank(true),
+      row("Kitchen", "POP", "", "", "POP"),
+      row("", "front wall patta", `2'4" x 10'0"`, 2),
+      row("", "left right wall", `7'5" x 2'4"`, 2),
+      row("", "taliya", `10'0" x 1'0"`, ""),
+      blank(true),
+      row("", "Groove", "", "", "Groove"),
+      row("", "kitchen groove", "12+9+8+6", ""),
+      blank(true),
+      row("", "Ceiling", "", "", "Ceiling"),
+      row("", "kitchen ceiling", `9'2" x 9'9"`, ""),
+    ];
+
+  return project;
+}
+
+function createInitialState() {
+  const project = createBlankProject(1, { demo: false });
+  return {
+    theme: "light",
+    activeProjectId: project.id,
+    rateMaster: [
+      { id: uid("rate"), srNo: 1, particular: "POP", rate: 55, unit: "sft" },
+      { id: uid("rate"), srNo: 2, particular: "Groove", rate: 35, unit: "rft" },
+      { id: uid("rate"), srNo: 3, particular: "Ceiling", rate: 125, unit: "sft" },
+      { id: uid("rate"), srNo: 4, particular: "Tancha", rate: 15, unit: "rft" },
+      { id: uid("rate"), srNo: 5, particular: "Flooring", rate: 26, unit: "sft" },
+      { id: uid("rate"), srNo: 6, particular: "Gypsum Ceiling", rate: 125, unit: "sft" },
+      { id: uid("rate"), srNo: 7, particular: "PVC Ceiling", rate: 0, unit: "job" },
+    ],
+    projects: [project],
+  };
+}
+
+
+let state = normalizeState(loadState(createInitialState()));
+saveState(state);
+let undoStack = [];
+let redoStack = [];
+let pendingFocus = null;
+
+const app = document.querySelector("#app");
+
+function normalizeState(source) {
+  const fallback = createInitialState();
+  const next = {
+    ...fallback,
+    ...source,
+    theme: source.theme || fallback.theme || "light",
+    rateMaster: source.rateMaster?.length ? source.rateMaster : fallback.rateMaster,
+    projects: source.projects?.length ? source.projects : fallback.projects,
+  };
+
+  next.projects = next.projects.map((project, index) => ({
+    ...project,
+    code: project.code || `P${index + 1}`,
+    activeTab: project.activeTab || "measurement",
+    meta: {
+      ...fallback.projects[0].meta,
+      ...project.meta,
+      projectName: project.meta?.projectName || project.code || `Project ${index + 1}`,
+    },
+    summaryOverrides: {
+      cells: {},
+      totals: {},
+      roomTotals: {},
+      ...(project.summaryOverrides || {}),
+    },
+    rateOverrides: project.rateOverrides || project.rates || {},
+    billParticularOverrides: project.billParticularOverrides || {},
+    printSettings: {
+      includeMeasurementInFull: false,
+      ...(project.printSettings || {}),
+    },
+    billExtras: project.billExtras || project.additionalRows || [],
+    adjustments: project.adjustments || (project.discount?.value
+      ? [{ id: uid("adj"), type: "discount", label: "Discount", value: project.discount.value }]
+      : [{ id: uid("adj"), type: "none", label: "", value: "" }]),
+    measurements: project.measurements || [],
+  }));
+
+  if (!next.projects.find((project) => project.id === next.activeProjectId)) {
+    next.activeProjectId = next.projects[0]?.id;
+  }
+
+  next.rateMaster = next.rateMaster.map((item, index) => ({
+    id: item.id || uid("rate"),
+    srNo: item.srNo || index + 1,
+    particular: item.particular || "",
+    rate: item.rate ?? "",
+    unit: item.unit || "sft",
+  }));
+
+  return next;
+}
+
+function setState(updater, options = {}) {
+  const { renderView = true, trackHistory = true } = options;
+  const before = structuredClone(state);
+  const next = typeof updater === "function" ? updater(structuredClone(state)) : updater;
+  if (trackHistory && JSON.stringify(before) !== JSON.stringify(next)) {
+    undoStack.push(before);
+    if (undoStack.length > 120) undoStack.shift();
+    redoStack = [];
+  }
+  state = next;
+  saveState(state);
+  if (renderView) render();
+}
+
+function clearHistory() {
+  undoStack = [];
+  redoStack = [];
+}
+
+function undo() {
+  if (!undoStack.length) return;
+  redoStack.push(structuredClone(state));
+  state = undoStack.pop();
+  saveState(state);
+  render();
+}
+
+function redo() {
+  if (!redoStack.length) return;
+  undoStack.push(structuredClone(state));
+  state = redoStack.pop();
+  saveState(state);
+  render();
+}
+
+function getActiveProject() {
+  return state.projects.find((project) => project.id === state.activeProjectId) || state.projects[0];
+}
+
+function updateActiveProject(updater, options = {}) {
+  setState((draft) => {
+    const index = draft.projects.findIndex((project) => project.id === draft.activeProjectId);
+    draft.projects[index] = updater(draft.projects[index]);
+    return draft;
+  }, options);
+}
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+function formatNumber(value, digits = 2) {
+  const numeric = parseNumber(value, 0);
+  if (!Number.isFinite(numeric)) return "";
+  return numeric.toLocaleString("en-IN", {
+    minimumFractionDigits: numeric % 1 === 0 ? 0 : digits,
+    maximumFractionDigits: digits,
+  });
+}
+
+function formatMoney(value) {
+  const numeric = Math.round(parseNumber(value, 0));
+  return `&#8377; ${numeric.toLocaleString("en-IN", { maximumFractionDigits: 0 })}`;
+}
+
+function input(attrs = {}) {
+  const { className = "", value = "", dataset = {}, ...rest } = attrs;
+  const dataAttrs = Object.entries(dataset).map(([key, val]) => `data-${dataName(key)}="${escapeHtml(val)}"`).join(" ");
+  const attrString = Object.entries(rest)
+    .map(([key, val]) => val === true ? key : `${key}="${escapeHtml(val)}"`)
+    .join(" ");
+  return `<input class="${className}" value="${escapeHtml(value)}" ${dataAttrs} ${attrString} />`;
+}
+
+function select(attrs = {}, options = []) {
+  const { className = "", value = "", dataset = {}, ...rest } = attrs;
+  const dataAttrs = Object.entries(dataset).map(([key, val]) => `data-${dataName(key)}="${escapeHtml(val)}"`).join(" ");
+  const attrString = Object.entries(rest)
+    .map(([key, val]) => val === true ? key : `${key}="${escapeHtml(val)}"`)
+    .join(" ");
+  return `
+    <select class="${className}" ${dataAttrs} ${attrString}>
+      ${options.map((option) => `
+        <option value="${escapeHtml(option.value)}" ${String(option.value) === String(value) ? "selected" : ""}>${escapeHtml(option.label)}</option>
+      `).join("")}
+    </select>
+  `;
+}
+
+function textarea(attrs = {}) {
+  const { className = "", value = "", dataset = {}, ...rest } = attrs;
+  const dataAttrs = Object.entries(dataset).map(([key, val]) => `data-${dataName(key)}="${escapeHtml(val)}"`).join(" ");
+  const attrString = Object.entries(rest)
+    .map(([key, val]) => val === true ? key : `${key}="${escapeHtml(val)}"`)
+    .join(" ");
+  return `<textarea class="${className}" ${dataAttrs} ${attrString}>${escapeHtml(value)}</textarea>`;
+}
+
+function dataName(key) {
+  return String(key).replace(/[A-Z]/g, (match) => `-${match.toLowerCase()}`);
+}
+
+function projectName(project) {
+  return project.meta.projectName || project.meta.clientName || project.meta.siteAddress || "Untitled Project";
+}
+
+function projectShell(project) {
+  const tab = project.activeTab || "measurement";
+  const themeIcon = state.theme === "dark" ? "☀" : "☾";
+  const sideTabs = [
+    ["measurement", "Measurement"],
+    ["summary", "Summary"],
+    ["final", "Final Bill"],
+    ["schema", "JSON"],
+  ];
+  return `
+    <header class="topbar no-print">
+      <div>
+        <p class="eyebrow">Automated Contractor ERP</p>
+        <h1>${escapeHtml(projectName(project))}</h1>
+      </div>
+      <div class="system-toolbar" aria-label="System controls">
+        <button class="tool-btn" data-action="undo" title="Undo (Ctrl + Z)" aria-label="Undo">↶</button>
+        <button class="tool-btn" data-action="redo" title="Redo (Ctrl + Y)" aria-label="Redo">↷</button>
+        <button class="tool-btn" data-action="export-json" title="Export full app JSON" aria-label="Export full app JSON">{ }</button>
+        <button class="tool-btn" data-action="toggle-theme" title="Toggle dark and light theme" aria-label="Toggle dark and light theme">${themeIcon}</button>
+        <button class="tool-btn primary" data-action="print-active" title="Print current page" aria-label="Print current page">⎙</button>
+      </div>
+    </header>
+
+    <nav class="project-tabs no-print" aria-label="Projects">
+      ${state.projects.map((item) => `
+        <button class="project-tab ${item.id === project.id ? "active" : ""}" data-action="select-project" data-project-id="${item.id}">
+          <span>${escapeHtml(projectName(item))}</span>
+          <small>${escapeHtml([item.meta.clientName, item.meta.flatNumber].filter(Boolean).join(" / "))}</small>
+        </button>
+      `).join("")}
+      <button class="project-tab add" data-action="add-project">+ New Project</button>
+    </nav>
+
+    <main class="workspace">
+      <aside class="sidebar no-print">
+        ${sideTabs.map(([key, label]) => `
+          <button class="side-tab ${tab === key ? "active" : ""}" data-action="set-tab" data-tab="${key}">
+            <span>${label}</span>
+          </button>
+        `).join("")}
+      </aside>
+      <section class="content">
+        ${tab === "measurement" ? measurementTab(project) : ""}
+        ${tab === "summary" ? summaryTab(project) : ""}
+        ${tab === "final" ? finalTab(project) : ""}
+        ${tab === "schema" ? schemaTab() : ""}
+      </section>
+    </main>
+    ${printBundle(project)}
+  `;
+}
+
+function measurementTab(project) {
+  const displayRows = buildMeasurementDisplayRows(project.measurements);
+  return `
+    <section class="panel no-print">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">${escapeHtml(projectName(project))}</p>
+          <h2>Measurement Entry</h2>
+        </div>
+        <div class="panel-actions">
+          <button class="btn secondary" data-action="add-row">Add Row</button>
+          <button class="btn secondary" data-action="add-blank-row">End Block</button>
+          <button class="btn secondary" data-action="print-measurement">Print Measurement</button>
+        </div>
+      </div>
+
+      <div class="meta-grid">
+        ${metaInput("Project Name", "projectName", project.meta.projectName)}
+        ${metaInput("Client Name", "clientName", project.meta.clientName)}
+        ${metaInput("Site Address", "siteAddress", project.meta.siteAddress)}
+        ${metaInput("Flat Number", "flatNumber", project.meta.flatNumber)}
+        ${metaInput("Date", "date", project.meta.date, "date")}
+        ${metaInput("Contractor", "contractorName", project.meta.contractorName)}
+        ${metaInput("Mobile", "contractorMobile", project.meta.contractorMobile)}
+        ${metaInput("Subject", "subject", project.meta.subject)}
+      </div>
+
+      <label class="wide-field">
+        <span>Notes</span>
+        ${textarea({ className: "field", value: project.meta.notes, dataset: { meta: "notes" }, rows: 2 })}
+      </label>
+    </section>
+
+    <section class="sheet-card no-print">
+      <div class="sheet-scroll">
+        <table class="entry-sheet">
+          <colgroup>
+            <col class="col-room" />
+            <col class="col-location" />
+            <col class="col-dimension" />
+            <col class="col-repeat" />
+            <col class="col-area" />
+            <col class="col-actions" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Room</th>
+              <th>Material / Location</th>
+              <th>Dimension</th>
+              <th>Repeat</th>
+              <th>Area</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            ${displayRows.map((entry) => measurementDisplayRow(entry)).join("")}
+          </tbody>
+        </table>
+      </div>
+      <div class="hint-row">
+        <span>Press Enter on a filled row to move down. Press Enter again on the empty row to end the material block and show its subtotal.</span>
+      </div>
+    </section>
+  `;
+}
+
+function metaInput(label, key, value, type = "text") {
+  return `
+    <label>
+      <span>${label}</span>
+      ${input({ className: "field", value, type, dataset: { meta: key } })}
+    </label>
+  `;
+}
+
+function measurementDisplayRow(entry) {
+  if (entry.type === "blank" && entry.row.blockEnd) return "";
+
+  if (entry.type === "subtotal") {
+    return `
+      <tr class="subtotal-row">
+        <td></td>
+        <td colspan="3">${escapeHtml(entry.materialName)} subtotal</td>
+        <td class="number readonly">${formatNumber(entry.total)}</td>
+        <td></td>
+      </tr>
+    `;
+  }
+
+  const row = entry.row;
+  const area = row.area ?? calculateArea(row.dimension, row.repeat);
+  const rowClass = row.isBlank ? "blank-row" : row.isMaterialHeader ? "material-row" : "";
+
+  return `
+    <tr class="${rowClass}" data-row-index="${row.index}">
+      <td>${input({ className: "cell-input room-cell", value: row.room, dataset: { row: row.index, field: "room" }, placeholder: "" })}</td>
+      <td>${input({ className: "cell-input strong-cell", value: row.materialLocation, dataset: { row: row.index, field: "materialLocation" }, placeholder: row.isBlank ? "" : "Location or material header" })}</td>
+      <td>${input({ className: "cell-input", value: row.dimension, dataset: { row: row.index, field: "dimension" }, placeholder: `27'4" x 9'0"` })}</td>
+      <td>${input({ className: "cell-input number", value: row.repeat, dataset: { row: row.index, field: "repeat" }, placeholder: "" })}</td>
+      <td class="number readonly">${row.isBlank || row.isMaterialHeader ? "" : formatNumber(area)}</td>
+      <td class="row-actions">
+        <button class="icon-btn" data-action="insert-row" data-row-index="${row.index}" title="Insert row below">+</button>
+        <button class="icon-btn danger" data-action="delete-row" data-row-index="${row.index}" title="Delete row">x</button>
+      </td>
+    </tr>
+  `;
+}
+
+function summaryTab(project) {
+  const summary = buildSummary(project.measurements, project.summaryOverrides || {});
+  const summaryWidth = Math.max(920, 340 + summary.materials.length * 150);
+  return `
+    <section class="panel no-print">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">${escapeHtml(projectName(project))}</p>
+          <h2>Editable Summary</h2>
+        </div>
+        <div class="panel-actions">
+          <button class="btn secondary" data-action="print-summary">Print Summary</button>
+          <button class="btn secondary" data-action="set-tab" data-tab="final">Go to Final Bill</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet-card no-print">
+      <div class="sheet-scroll">
+        <table class="summary-sheet editable-summary" style="min-width: ${summaryWidth}px">
+          <thead>
+            <tr><th colspan="${summary.materials.length + 3}" class="summary-title">SUMMARY - ${escapeHtml(projectName(project))}</th></tr>
+            <tr>
+              <th>Sr No.</th>
+              <th>Room</th>
+              ${summary.materials.map((material) => `<th>${escapeHtml(material)}</th>`).join("")}
+              <th>Room Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${summary.rows.map((room) => `
+              <tr>
+                <td class="number">${room.srNo}</td>
+                <td class="strong-cell">${escapeHtml(room.roomName)}</td>
+                ${summary.materials.map((material) => summaryEditableCell(project, summary, room, material)).join("")}
+                <td>
+                  ${input({ className: "cell-input number", value: room.roomTotal || "", dataset: { summaryRoom: room.roomName } })}
+                </td>
+              </tr>
+            `).join("")}
+          </tbody>
+          <tfoot>
+            <tr>
+              <td></td>
+              <td>Total</td>
+              ${summary.materials.map((material) => `
+                <td>
+                  ${input({ className: "cell-input number strong-cell", value: summary.totals[material] || "", dataset: { summaryTotal: material } })}
+                </td>
+              `).join("")}
+              <td class="number">${formatNumber(summary.rows.reduce((sum, row) => sum + parseNumber(row.roomTotal, 0), 0))}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <div class="hint-row print-hidden">
+        <span>Small formula traces show how each summary value was formed. Edit any cell or total to override it before billing.</span>
+      </div>
+    </section>
+  `;
+}
+
+function summaryEditableCell(project, summary, room, material) {
+  const key = `${room.roomName}|||${material}`;
+  const trace = summary.traces[key] || [];
+  const formula = trace.length ? `(${trace.map((value) => formatNumber(value)).join(" + ")})` : "";
+  const override = project.summaryOverrides?.cells?.[key];
+  const value = override !== undefined && String(override).trim() !== "" ? override : room.materials[material] || "";
+
+  return `
+    <td>
+      ${input({ className: "cell-input number", value, dataset: { summaryCell: key } })}
+      ${formula ? `<span class="formula-badge print-hidden" title="${escapeHtml(formula)}">fx</span>` : ""}
+    </td>
+  `;
+}
+
+function finalTab(project) {
+  const bill = buildBill(project, state.rateMaster);
+
+  return `
+    <section class="panel no-print">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">${escapeHtml(projectName(project))}</p>
+          <h2>Final Bill</h2>
+        </div>
+        <div class="panel-actions">
+          <button class="btn secondary" data-action="add-extra">Add Bill Item</button>
+          <button class="btn secondary" data-action="add-adjustment">Add Adjustment</button>
+          <button class="btn primary" data-action="print-bill">Print Only Bill</button>
+          <button class="btn primary" data-action="print-full">Print Full Bill</button>
+        </div>
+      </div>
+      <label class="print-option">
+        <input type="checkbox" data-print-setting="includeMeasurementInFull" ${project.printSettings?.includeMeasurementInFull ? "checked" : ""} />
+        <span>Include raw measurement pages in Full Bill print</span>
+      </label>
+    </section>
+
+    <section class="bill-layout no-print">
+      <div class="bill-stack">
+        <div class="sheet-card">
+          <div class="sheet-scroll">
+            <table class="bill-sheet">
+              <thead>
+                <tr>
+                  <th>Sr. no</th>
+                  <th>Particular</th>
+                  <th>Qty</th>
+                  <th>Rate</th>
+                  <th>Amount</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                ${bill.items.map((item) => billItemRow(project, item)).join("")}
+                ${project.billExtras.map((row, index) => manualExtraRow(row, bill.items.length + index + 1, index)).join("")}
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td>Total</td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td class="number">${formatMoney(bill.subTotal)}</td>
+                  <td></td>
+                </tr>
+                ${project.adjustments.map((row, index) => adjustmentRow(row, index)).join("")}
+                <tr class="grand-row">
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td>Total =</td>
+                  <td class="number">${formatMoney(bill.grandTotal)}</td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+        ${rateMasterPanel()}
+      </div>
+
+      <div class="preview-wrap">
+        ${billPrint(project, "preview-page")}
+      </div>
+    </section>
+  `;
+}
+
+function billItemRow(project, item) {
+  const overrideValue = project.rateOverrides?.[item.materialName] ?? "";
+  const rateInfo = getRateForMaterial(item.particular, state.rateMaster, {});
+  const sourceLabel = item.rateSource === "override"
+    ? ""
+    : rateInfo.source === "rate-master"
+      ? ""
+      : "Rate missing";
+
+  return `
+    <tr>
+      <td class="number">${item.srNo}</td>
+      <td>${input({ className: "cell-input strong-cell", value: item.particular, dataset: { billParticular: item.materialName }, placeholder: item.materialName })}</td>
+      <td class="number">${formatNumber(item.qty)}</td>
+      <td>
+        ${input({ className: `cell-input number ${item.rateSource === "missing" ? "missing-rate" : ""}`, value: overrideValue, dataset: { rateOverride: item.materialName }, placeholder: item.rate ? formatNumber(item.rate, 0) : "Rate" })}
+        ${sourceLabel ? `<small class="rate-source">${escapeHtml(sourceLabel)}</small>` : ""}
+      </td>
+      <td class="number">${formatMoney(item.amount)}</td>
+      <td></td>
+    </tr>
+  `;
+}
+
+function manualExtraRow(row, srNo, index) {
+  const qty = parseNumber(row.qty, 0);
+  const rate = parseNumber(row.rate, 0);
+  const amount = String(row.amount || "").trim() ? parseNumber(row.amount, 0) : Math.round(qty * rate);
+
+  return `
+    <tr>
+      <td class="number">${srNo}</td>
+      <td>${input({ className: "cell-input strong-cell", value: row.label, dataset: { extra: index, field: "label" }, placeholder: "Extra bill item" })}</td>
+      <td>${input({ className: "cell-input number", value: row.qty, dataset: { extra: index, field: "qty" } })}</td>
+      <td>${input({ className: "cell-input number", value: row.rate, dataset: { extra: index, field: "rate" } })}</td>
+      <td>${input({ className: "cell-input number", value: row.amount || amount || "", dataset: { extra: index, field: "amount" }, placeholder: "Auto" })}</td>
+      <td><button class="icon-btn danger" data-action="delete-extra" data-extra-index="${index}" title="Delete item">x</button></td>
+    </tr>
+  `;
+}
+
+function adjustmentRow(row, index) {
+  if (row.type === "none") {
+    return `
+      <tr class="adjustment-row muted-row">
+        <td></td>
+        <td colspan="2">Adjustment hidden from print</td>
+        <td>
+          ${select({ className: "cell-select", value: row.type, dataset: { adjustment: index, field: "type" } }, adjustmentOptions())}
+        </td>
+        <td></td>
+        <td><button class="icon-btn danger" data-action="delete-adjustment" data-adjustment-index="${index}" title="Delete adjustment">x</button></td>
+      </tr>
+    `;
+  }
+
+  return `
+    <tr class="adjustment-row">
+      <td></td>
+      <td>${input({ className: "cell-input strong-cell", value: row.label || adjustmentLabel(row.type), dataset: { adjustment: index, field: "label" } })}</td>
+      <td></td>
+      <td>
+        ${select({ className: "cell-select", value: row.type, dataset: { adjustment: index, field: "type" } }, adjustmentOptions())}
+      </td>
+      <td>${input({ className: "cell-input number", value: row.value, dataset: { adjustment: index, field: "value" }, placeholder: row.type === "discount" ? "%" : "Amount" })}</td>
+      <td><button class="icon-btn danger" data-action="delete-adjustment" data-adjustment-index="${index}" title="Delete adjustment">x</button></td>
+    </tr>
+  `;
+}
+
+function adjustmentOptions() {
+  return [
+    { value: "none", label: "None" },
+    { value: "discount", label: "Discount" },
+    { value: "amountLess", label: "Amount Less" },
+    { value: "paid", label: "Paid" },
+  ];
+}
+
+function rateMasterPanel() {
+  return `
+    <section class="rate-master-card">
+      <div class="panel-heading compact-heading">
+        <div>
+          <p class="eyebrow">Quotation Source</p>
+          <h3>Rate Master</h3>
+        </div>
+        <div class="panel-actions">
+          <button class="btn secondary" data-action="import-rates">Import CSV/JSON</button>
+          <button class="btn secondary" data-action="add-rate">Add Rate</button>
+          <input class="hidden-file" type="file" accept=".json,.csv,.txt" data-rate-import />
+        </div>
+      </div>
+      <div class="sheet-scroll">
+        <table class="rate-master-table">
+          <thead>
+            <tr>
+              <th>Sr No</th>
+              <th>Particular</th>
+              <th>Rate</th>
+              <th>Unit</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            ${state.rateMaster.map((item, index) => `
+              <tr>
+                <td class="number">${index + 1}</td>
+                <td>${input({ className: "cell-input strong-cell", value: item.particular, dataset: { rateMaster: index, field: "particular" } })}</td>
+                <td>${input({ className: "cell-input number", value: item.rate, dataset: { rateMaster: index, field: "rate" } })}</td>
+                <td>${input({ className: "cell-input", value: item.unit, dataset: { rateMaster: index, field: "unit" } })}</td>
+                <td><button class="icon-btn danger" data-action="delete-rate" data-rate-index="${index}" title="Delete rate">x</button></td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  `;
+}
+
+function printBundle(project) {
+  return `
+    <section class="print-only print-bundle" aria-hidden="true">
+      ${billPrint(project, "print-page")}
+      ${summaryPrint(project)}
+      ${measurementPrint(project)}
+    </section>
+  `;
+}
+
+function billPrint(project, extraClass = "") {
+  const bill = buildBill(project, state.rateMaster);
+  const formattedDate = formatProjectDate(project.meta.date);
+
+  return `
+    <article class="a4-page bill-print ${extraClass}" data-print-section="bill">
+      ${printHeader(project)}
+      <section class="print-meta">
+        <div>
+          <strong>TO,</strong>
+          <span>${escapeHtml(project.meta.clientName || project.meta.siteAddress)}</span>
+          ${project.meta.flatNumber ? `<span>Flat: ${escapeHtml(project.meta.flatNumber)}</span>` : ""}
+          <span>Project: ${escapeHtml(projectName(project))}</span>
+        </div>
+        <strong>${escapeHtml(formattedDate)}</strong>
+      </section>
+
+      <h2 class="subject">Sub: ${escapeHtml(project.meta.subject)}</h2>
+
+      <table class="print-table">
+        <colgroup>
+          <col class="print-col-sr" />
+          <col class="print-col-particular" />
+          <col class="print-col-qty" />
+          <col class="print-col-rate" />
+          <col class="print-col-amount" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Sr. no</th>
+            <th>Particular</th>
+            <th>Qty</th>
+            <th>Rate</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${bill.allRows.map((item) => `
+            <tr>
+              <td>${item.srNo}</td>
+              <td>${escapeHtml(item.particular)}</td>
+              <td class="number">${item.qty !== "" ? formatNumber(item.qty) : ""}</td>
+              <td class="number">${item.rate !== "" ? formatNumber(item.rate, 0) : ""}</td>
+              <td class="number">${formatMoney(item.amount)}</td>
+            </tr>
+          `).join("")}
+          <tr class="total-row">
+            <td>Total</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td class="number">${formatMoney(bill.subTotal)}</td>
+          </tr>
+          ${bill.adjustments.map((adjustment) => `
+            <tr class="adjustment-print-row">
+              <td colspan="3"></td>
+              <td>${escapeHtml(adjustment.isPercent ? `${adjustment.value}% ${adjustment.label}` : adjustment.label)}</td>
+              <td class="number">-${formatMoney(adjustment.amount)}</td>
+            </tr>
+          `).join("")}
+          ${bill.adjustments.length ? `
+            <tr class="total-row">
+              <td colspan="3"></td>
+              <td>Total =</td>
+              <td class="number">${formatMoney(bill.grandTotal)}</td>
+            </tr>
+          ` : ""}
+        </tbody>
+      </table>
+
+      <footer class="print-footer">
+        <p><strong>Note:</strong> ${escapeHtml(project.meta.notes)}</p>
+        <p>Thanking you,</p>
+        <div class="signature">
+          <span>Yours faithfully</span>
+          <strong>${escapeHtml(project.meta.contractorName || "JAGDISH PRASAD GUPTA")}</strong>
+          <b>Proprietor</b>
+        </div>
+      </footer>
+    </article>
+  `;
+}
+
+function printHeader(project) {
+  return `
+    <header class="print-header">
+      <div class="mobile">Mob: ${escapeHtml(project.meta.contractorMobile)}</div>
+      <h1>${escapeHtml(project.meta.contractorName || "JAGDISH PRASAD GUPTA")}</h1>
+      <p class="specialist">SPECIALIST IN:</p>
+      <p class="subtitle">${escapeHtml(project.meta.contractorSubtitle)}</p>
+      <p class="address">${escapeHtml(project.meta.contractorAddress)}</p>
+    </header>
+  `;
+}
+
+function summaryPrint(project) {
+  const summary = buildSummary(project.measurements, project.summaryOverrides || {});
+  return `
+    <article class="a4-page summary-print print-page" data-print-section="summary">
+      <h1 class="print-page-title">Summary - ${escapeHtml(projectName(project))}</h1>
+      <table class="print-summary-table">
+        <thead>
+          <tr>
+            <th>Sr No.</th>
+            <th>Room</th>
+            ${summary.materials.map((material) => `<th>${escapeHtml(material)}</th>`).join("")}
+            <th>Room Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${summary.rows.map((room) => `
+            <tr>
+              <td class="number">${room.srNo}</td>
+              <td>${escapeHtml(room.roomName)}</td>
+              ${summary.materials.map((material) => `<td class="number">${room.materials[material] ? formatNumber(room.materials[material]) : ""}</td>`).join("")}
+              <td class="number">${formatNumber(room.roomTotal)}</td>
+            </tr>
+          `).join("")}
+        </tbody>
+        <tfoot>
+          <tr>
+            <td></td>
+            <td>Total</td>
+            ${summary.materials.map((material) => `<td class="number">${formatNumber(summary.totals[material])}</td>`).join("")}
+            <td class="number">${formatNumber(summary.rows.reduce((sum, row) => sum + parseNumber(row.roomTotal, 0), 0))}</td>
+          </tr>
+        </tfoot>
+      </table>
+    </article>
+  `;
+}
+
+function measurementPrint(project) {
+  const displayRows = buildMeasurementDisplayRows(project.measurements);
+  const groups = measurementPrintGroups(displayRows);
+
+  return `
+    <article class="a4-page measurement-print print-page" data-print-section="measurement">
+      <h1 class="print-page-title">Measurement - ${escapeHtml(projectName(project))}</h1>
+      <table class="print-measurement-table">
+        <thead>
+          <tr>
+            <th>Room</th>
+            <th>Material / Location</th>
+            <th>Dimension</th>
+            <th>Repeat</th>
+            <th>Area</th>
+          </tr>
+        </thead>
+        <tbody class="measurement-meta-group">
+          <tr>
+            <td>${escapeHtml(formatProjectDate(project.meta.date))}</td>
+            <td>${escapeHtml(project.meta.siteAddress)}</td>
+            <td>Flat: ${escapeHtml(project.meta.flatNumber)}</td>
+            <td></td>
+            <td></td>
+          </tr>
+        </tbody>
+        ${groups.map((group) => `
+          <tbody class="material-print-group">
+            ${group.map((entry) => measurementPrintRow(entry)).join("")}
+          </tbody>
+        `).join("")}
+      </table>
+    </article>
+  `;
+}
+
+function measurementPrintGroups(displayRows) {
+  const groups = [];
+  let current = [];
+
+  displayRows.forEach((entry) => {
+    if (entry.type === "blank") {
+      if (current.length) groups.push(current);
+      current = [];
+      return;
+    }
+
+    if (entry.type === "row" && entry.row.isMaterialHeader && current.length) {
+      groups.push(current);
+      current = [];
+    }
+
+    current.push(entry);
+
+    if (entry.type === "subtotal") {
+      groups.push(current);
+      current = [];
+    }
+  });
+
+  if (current.length) groups.push(current);
+  return groups;
+}
+
+function measurementPrintRow(entry) {
+  if (entry.type === "subtotal") {
+    return `
+      <tr class="subtotal-row">
+        <td></td>
+        <td colspan="3">${escapeHtml(entry.materialName)} subtotal</td>
+        <td class="number">${formatNumber(entry.total)}</td>
+      </tr>
+    `;
+  }
+
+  const row = entry.row;
+  const repeatDisplay = row.repeat !== "" && parseNumber(row.repeat, 1) !== 1 ? row.repeat : "";
+  return `
+    <tr class="${row.isMaterialHeader ? "material-row" : ""}">
+      <td>${escapeHtml(row.room || "")}</td>
+      <td>${escapeHtml(row.materialLocation || "")}</td>
+      <td>${escapeHtml(row.dimension || "")}</td>
+      <td class="number">${escapeHtml(repeatDisplay)}</td>
+      <td class="number">${row.isMaterialHeader ? "" : formatNumber(row.area)}</td>
+    </tr>
+  `;
+}
+
+function schemaTab() {
+  const json = JSON.stringify(state, null, 2);
+  return `
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">System Data</p>
+          <h2>Full App JSON</h2>
+        </div>
+        <div class="panel-actions">
+          <button class="btn secondary" data-action="export-json">Export JSON</button>
+        </div>
+      </div>
+      <pre class="schema-block"><code>${escapeHtml(json)}</code></pre>
+      <p class="schema-copy">
+        This JSON contains the full app state: projects, measurements, summary overrides, billing rows, adjustments, print settings, theme, and the shared rate master.
+      </p>
+    </section>
+  `;
+}
+
+function formatProjectDate(value) {
+  const date = value ? new Date(`${value}T00:00:00`) : new Date();
+  return Number.isNaN(date.getTime()) ? value : date.toLocaleDateString("en-GB");
+}
+
+function preparePrint(mode) {
+  const project = getActiveProject();
+  document.body.dataset.print = mode;
+  document.body.dataset.includeMeasurement = project.printSettings?.includeMeasurementInFull ? "true" : "false";
+  const previousTitle = document.title;
+  const restoreTitle = () => {
+    document.title = previousTitle;
+    window.removeEventListener("afterprint", restoreTitle);
+  };
+  document.title = " ";
+  window.addEventListener("afterprint", restoreTitle, { once: true });
+  setTimeout(() => window.print(), 50);
+}
+
+function render() {
+  const active = getActiveProject();
+  document.body.dataset.theme = state.theme || "light";
+  app.innerHTML = projectShell(active);
+  if (pendingFocus) {
+    const selector = `[data-row="${pendingFocus.row}"][data-field="${pendingFocus.field}"]`;
+    const target = app.querySelector(selector);
+    pendingFocus = null;
+    if (target) {
+      target.focus();
+      if (typeof target.select === "function") target.select();
+    }
+  }
+}
+
+app.addEventListener("input", (event) => {
+  const target = event.target;
+
+  if (target.dataset.meta) {
+    updateActiveProject((draft) => {
+      draft.meta[target.dataset.meta] = target.value;
+      return draft;
+    }, { renderView: false });
+    return;
+  }
+
+  if (target.dataset.row) {
+    const rowIndex = Number(target.dataset.row);
+    const field = target.dataset.field;
+    updateActiveProject((draft) => {
+      draft.measurements[rowIndex][field] = target.value;
+      return draft;
+    }, { renderView: false });
+    return;
+  }
+
+  if (target.dataset.summaryCell) {
+    updateActiveProject((draft) => {
+      draft.summaryOverrides.cells[target.dataset.summaryCell] = target.value;
+      return draft;
+    }, { renderView: false });
+    return;
+  }
+
+  if (target.dataset.summaryTotal) {
+    updateActiveProject((draft) => {
+      draft.summaryOverrides.totals[target.dataset.summaryTotal] = target.value;
+      return draft;
+    }, { renderView: false });
+    return;
+  }
+
+  if (target.dataset.summaryRoom) {
+    updateActiveProject((draft) => {
+      draft.summaryOverrides.roomTotals[target.dataset.summaryRoom] = target.value;
+      return draft;
+    }, { renderView: false });
+    return;
+  }
+
+  if (target.dataset.rateOverride) {
+    updateActiveProject((draft) => {
+      draft.rateOverrides[target.dataset.rateOverride] = target.value;
+      return draft;
+    }, { renderView: false });
+    return;
+  }
+
+  if (target.dataset.billParticular) {
+    updateActiveProject((draft) => {
+      const material = target.dataset.billParticular;
+      if (target.value.trim()) draft.billParticularOverrides[material] = target.value;
+      else delete draft.billParticularOverrides[material];
+      return draft;
+    }, { renderView: false });
+    return;
+  }
+
+  if (target.dataset.extra) {
+    const rowIndex = Number(target.dataset.extra);
+    const field = target.dataset.field;
+    updateActiveProject((draft) => {
+      draft.billExtras[rowIndex][field] = target.value;
+      return draft;
+    }, { renderView: false });
+    return;
+  }
+
+  if (target.dataset.adjustment) {
+    const rowIndex = Number(target.dataset.adjustment);
+    const field = target.dataset.field;
+    updateActiveProject((draft) => {
+      draft.adjustments[rowIndex][field] = target.value;
+      return draft;
+    }, { renderView: false });
+    return;
+  }
+
+  if (target.dataset.rateMaster) {
+    const rowIndex = Number(target.dataset.rateMaster);
+    const field = target.dataset.field;
+    setState((draft) => {
+      draft.rateMaster[rowIndex][field] = target.value;
+      return draft;
+    }, { renderView: false });
+  }
+});
+
+app.addEventListener("change", (event) => {
+  const target = event.target;
+
+  if (target.dataset.rateImport !== undefined && target.files?.[0]) {
+return;
+  }
+
+  if (target.dataset.adjustment) {
+    const rowIndex = Number(target.dataset.adjustment);
+    const field = target.dataset.field;
+    updateActiveProject((draft) => {
+      draft.adjustments[rowIndex][field] = target.value;
+      if (field === "type" && !draft.adjustments[rowIndex].label) {
+        draft.adjustments[rowIndex].label = adjustmentLabel(target.value);
+      }
+      return draft;
+    });
+    return;
+  }
+
+  if (target.dataset.printSetting) {
+    updateActiveProject((draft) => {
+      draft.printSettings[target.dataset.printSetting] = target.checked;
+      return draft;
+    });
+    return;
+  }
+
+  if (
+    target.dataset.meta
+    || target.dataset.row
+    || target.dataset.summaryCell
+    || target.dataset.summaryTotal
+    || target.dataset.summaryRoom
+    || target.dataset.rateOverride
+    || target.dataset.billParticular
+    || target.dataset.extra
+    || target.dataset.rateMaster
+  ) {
+    render();
+  }
+});
+
+app.addEventListener("keydown", (event) => {
+  const target = event.target;
+
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "z") {
+    event.preventDefault();
+    undo();
+    return;
+  }
+
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "y") {
+    event.preventDefault();
+    redo();
+    return;
+  }
+
+  if (event.key !== "Enter" || !target.dataset.row) return;
+
+  event.preventDefault();
+  const rowIndex = Number(target.dataset.row);
+  const field = target.dataset.field;
+
+  updateActiveProject((draft) => {
+    const row = draft.measurements[rowIndex];
+    if (!row) return draft;
+    row[field] = target.value;
+
+    const isBlank = isMeasurementInputBlank(row);
+    if (isBlank) {
+      row.blockEnd = true;
+      if (!draft.measurements[rowIndex + 1]) {
+        draft.measurements.push({ id: uid("m"), room: "", materialLocation: "", dimension: "", repeat: "", materialHint: "" });
+      }
+      pendingFocus = { row: rowIndex + 1, field: "materialLocation" };
+      return draft;
+    }
+
+    row.blockEnd = false;
+    if (!draft.measurements[rowIndex + 1]) {
+      draft.measurements.push({ id: uid("m"), room: "", materialLocation: "", dimension: "", repeat: "", materialHint: "" });
+    }
+    pendingFocus = { row: rowIndex + 1, field };
+    return draft;
+  });
+});
+
+function isMeasurementInputBlank(row) {
+  return !String(row.room || "").trim()
+    && !String(row.materialLocation || "").trim()
+    && !String(row.dimension || "").trim()
+    && !String(row.repeat || "").trim();
+}
+
+app.addEventListener("click", (event) => {
+  const button = event.target.closest("button");
+  if (!button) return;
+
+  const action = button.dataset.action;
+  const project = getActiveProject();
+
+  if (action === "undo") {
+    undo();
+    return;
+  }
+
+  if (action === "redo") {
+    redo();
+    return;
+  }
+
+  if (action === "toggle-theme") {
+    setState((draft) => {
+      draft.theme = draft.theme === "dark" ? "light" : "dark";
+      return draft;
+    }, { trackHistory: false });
+    return;
+  }
+
+  if (action === "select-project") {
+    setState((draft) => {
+      draft.activeProjectId = button.dataset.projectId;
+      return draft;
+    });
+  }
+
+  if (action === "add-project") {
+    setState((draft) => {
+      const newProject = createBlankProject(draft.projects.length + 1, { demo: false });
+      draft.projects.push(newProject);
+      draft.activeProjectId = newProject.id;
+      return draft;
+    }, { trackHistory: false });
+    clearHistory();
+  }
+
+  if (action === "set-tab") {
+    updateActiveProject((draft) => {
+      draft.activeTab = button.dataset.tab;
+      return draft;
+    });
+  }
+
+  if (action === "add-row") {
+    updateActiveProject((draft) => {
+      draft.measurements.push({ id: uid("m"), room: "", materialLocation: "", dimension: "", repeat: "", materialHint: "" });
+      return draft;
+    });
+  }
+
+  if (action === "add-blank-row") {
+    updateActiveProject((draft) => {
+      draft.measurements.push({ id: uid("m"), room: "", materialLocation: "", dimension: "", repeat: "", materialHint: "", blockEnd: true });
+      draft.measurements.push({ id: uid("m"), room: "", materialLocation: "", dimension: "", repeat: "", materialHint: "" });
+      return draft;
+    });
+  }
+
+  if (action === "insert-row") {
+    const rowIndex = Number(button.dataset.rowIndex);
+    updateActiveProject((draft) => {
+      draft.measurements.splice(rowIndex + 1, 0, { id: uid("m"), room: "", materialLocation: "", dimension: "", repeat: "", materialHint: "" });
+      return draft;
+    });
+  }
+
+  if (action === "delete-row") {
+    const rowIndex = Number(button.dataset.rowIndex);
+    updateActiveProject((draft) => {
+      if (draft.measurements.length > 1) draft.measurements.splice(rowIndex, 1);
+      return draft;
+    });
+  }
+
+  if (action === "add-extra") {
+    updateActiveProject((draft) => {
+      draft.billExtras.push({ id: uid("extra"), label: "", qty: "", rate: "", unit: "", amount: "" });
+      return draft;
+    });
+  }
+
+  if (action === "delete-extra") {
+    const rowIndex = Number(button.dataset.extraIndex);
+    updateActiveProject((draft) => {
+      draft.billExtras.splice(rowIndex, 1);
+      return draft;
+    });
+  }
+
+  if (action === "add-adjustment") {
+    updateActiveProject((draft) => {
+      draft.adjustments.push({ id: uid("adj"), type: "none", label: "", value: "" });
+      return draft;
+    });
+  }
+
+  if (action === "delete-adjustment") {
+    const rowIndex = Number(button.dataset.adjustmentIndex);
+    updateActiveProject((draft) => {
+      draft.adjustments.splice(rowIndex, 1);
+      if (!draft.adjustments.length) draft.adjustments.push({ id: uid("adj"), type: "none", label: "", value: "" });
+      return draft;
+    });
+  }
+
+  if (action === "add-rate") {
+    setState((draft) => {
+      draft.rateMaster.push({ id: uid("rate"), srNo: draft.rateMaster.length + 1, particular: "", rate: "", unit: "sft" });
+      return draft;
+    });
+  }
+
+  if (action === "delete-rate") {
+    const rowIndex = Number(button.dataset.rateIndex);
+    setState((draft) => {
+      draft.rateMaster.splice(rowIndex, 1);
+      draft.rateMaster.forEach((item, index) => { item.srNo = index + 1; });
+      return draft;
+    });
+  }
+
+  if (action === "import-rates") {
+    app.querySelector("[data-rate-import]")?.click();
+  }
+
+  if (action === "export-json") {
+    downloadJson(state, "contractor-erp-app.json");
+  }
+
+  if (action === "reset-demo") {
+    if (confirm("Restore the demo project data?")) {
+      setState(createInitialState(), { trackHistory: false });
+      clearHistory();
+    }
+  }
+
+  if (action === "print-active") {
+    const mode = project.activeTab === "summary" ? "summary" : project.activeTab === "measurement" ? "measurement" : "bill";
+    preparePrint(mode);
+  }
+
+  if (action === "print-bill") preparePrint("bill");
+  if (action === "print-summary") preparePrint("summary");
+  if (action === "print-measurement") preparePrint("measurement");
+  if (action === "print-full") preparePrint("full");
+});
+
+function importRateFile(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const content = String(reader.result || "");
+      const rows = file.name.toLowerCase().endsWith(".json")
+        ? JSON.parse(content)
+        : parseRateCsv(content);
+
+      if (!Array.isArray(rows)) throw new Error("Rate file must contain rows");
+
+      setState((draft) => {
+        draft.rateMaster = rows
+          .filter((row) => row.particular || row.Particular)
+          .map((row, index) => ({
+            id: uid("rate"),
+            srNo: index + 1,
+            particular: row.particular || row.Particular || row.material || row.Material || "",
+            rate: row.rate ?? row.Rate ?? "",
+            unit: row.unit || row.Unit || "sft",
+          }));
+        return draft;
+      });
+    } catch (error) {
+      alert(`Could not import rates: ${error.message}`);
+    }
+  };
+  reader.readAsText(file);
+}
+
+function parseRateCsv(content) {
+  const lines = content.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  if (!lines.length) return [];
+  const headers = lines[0].split(",").map((header) => header.trim().toLowerCase());
+  return lines.slice(1).map((line) => {
+    const values = line.split(",").map((value) => value.trim());
+    const row = {};
+    headers.forEach((header, index) => {
+      row[header] = values[index] || "";
+    });
+    return {
+      particular: row.particular || row.material || row.name || values[1] || values[0],
+      rate: row.rate || values[2] || values[1],
+      unit: row.unit || values[3] || "sft",
+    };
+  });
+}
+
+render();
+
+    </script>
+  </body>
+</html>
